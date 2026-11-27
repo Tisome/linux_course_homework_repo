@@ -1,4 +1,4 @@
-# 课程实验学习与 Skill 演进记录
+﻿# 课程实验学习与 Skill 演进记录
 
 本记录只整理已经开展的课程学习与技能变化。每次形成新经验时按日期追加，不预写未开展学习的结果。
 
@@ -102,3 +102,10 @@
 - **已形成的方法：**安全阅读文章按安全目标、身份/授权/审计、控制机制和保护边界组织；区分 DAC/MAC/RBAC、Capabilities/ACL、LSM/seccomp、可信计算/机密计算；账户文件与 inode 元数据只作为有限证据解释，不从单一时间戳或权限变化断定安全事件。书中发行版命令、SELinux 路径/模式与 secGear 硬件要求均标注为教材环境示例，未写成当前系统实测。
 - **本次技能变化：**细化教材阅读流程，增加安全机制分层对照、元数据证据边界、发行版/硬件版本约束与“未实操不写成实测”的写作规则；继续遵守博客正文不放发布 URL 占位尾注的偏好。
 - **仍待完成：**确认姓名与证书申请姓名一致后，由用户发布博客并提交实际 URL；未在当前系统运行 AppArmor、SELinux、seccomp 或 secGear 示例。
+### 2026-11-27 · 第十二周：蓝桥云课《Python 实现 ZIP 暴力破解》· 博客与证据完成
+
+- **实际证据：**在蓝桥云课远程桌面容器（Python 3.5.2、Linux 5.15.0-164-generic、4 核 Xeon 8269CY、Info-ZIP 3.0）里完成课程 636 全部步骤。`zip -r 1.zip 1.txt -P 1314` 造样本，十行 demo 用 `extractall(pwd=b'1314')` 解出 `1.txt`；46 行 `decodeZip.py`（`try_zip_pwd` + `argparse` 的 `-f/-w/-q`）在 15 条字典上第 15 次命中 1314。用 `zip -P 9913 secret_pin.zip secret.txt` 与 `seq -w 0 9999 > pin.txt` 做 1 万候选测试：9914 次尝试、`0.992 total`（约 9994 次/秒）。`strace -c -f -e trace=openat,read,close,lseek` 统计到 40237 次系统调用（lseek 39812、openat 134、read 156、close 135，合计 0.026186 秒），单次尝试约 4 次 `lseek`。改进版 `decode_fast.py` 只对最小成员做 `zf.read(name, pwd=...)` 校验、命中后才 `extractall`，同字典 `0.630 total`（1.57 倍，约 15736 次/秒）。解压结果 `secret_pin/secret.txt` 内容为 `the answer is 42`。
+- **已形成的方法：**口令爆破类实验用"单次尝试成本 × 密码空间"组织结论：先用 `time` 测真实速率，再用 `strace -c` 把用户态循环落到系统调用层（本例 lseek 占 93.9%，说明瓶颈在用户态重复定位与解密而非内核），最后用"把落盘拆掉"验证瓶颈判断。密码空间外推表按实测速率给出最坏情况耗时，并标明是估算；同时写清 `zipfile` 只支持传统 ZipCrypto，AES 加密的 zip 不适用该速率。
+- **本次技能变化：**新增远程桌面容器（无 SSH）实验流程：用本地 PowerShell 脚本调 user32 `SendInput`/`mouse_event` 完成点击与逐字符输入，避开桌面控制插件在全屏判定下的 `WCU_USER_FULLSCREEN` 拒绝；讲义正文用"点正文→Ctrl+A→Ctrl+C→`Get-Clipboard -Raw`"读取，比整窗 OCR/UIA 省一个量级；截图坐标按 `SCREEN = 窗口 origin + 图片像素 / imageScale` 换算。新增"Ascii 只发 lo 字节的 KEYEVENTF_UNICODE 事件，否则远程重复输入"这一实操坑。
+- **仍待完成：**博客与 pdf 已按统一命名归档（第 2–12 周的 md 与同名 pdf 现为 `《Linux内核原理与分析》第W周作业-<主题>`），第八周 19 张自动命名的残留截图已去重、剩下 8 张移入 `博客报告\原始截图\`；本次提交只在本地 commit，需用户审阅通过后再 push；CSDN 发布与实际 URL 回填由用户完成。
+
