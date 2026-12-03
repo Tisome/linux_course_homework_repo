@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>健康记录助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>健康记录助手</h1>
+    <p class="sub">记一笔今天的身体数据，回头能看出趋势</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>今天的记录</h2>
+      <form id="entry-form" novalidate>
+        <div class="grid">
+          <label>日期
+            <input type="date" id="f-date" name="date" required>
+          </label>
+          <label>体重 (kg)
+            <input type="text" id="f-weight" name="weight" inputmode="decimal" placeholder="例如 62.5">
+          </label>
+          <label>睡眠 (小时)
+            <input type="text" id="f-sleep" name="sleep" inputmode="decimal" placeholder="例如 7.5">
+          </label>
+          <label>运动
+            <select id="f-sport" name="sport">
+              <option value="跑步">跑步</option>
+              <option value="力量">力量</option>
+              <option value="骑行">骑行</option>
+              <option value="游泳">游泳</option>
+              <option value="走路">走路</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label>运动时长 (分钟)
+            <input type="text" id="f-sportMin" name="sportMin" inputmode="numeric" placeholder="例如 40">
+          </label>
+          <label class="wide">备注
+            <input type="text" id="f-note" name="note" placeholder="可选，例如 早上空腹称的">
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit">保存</button>
+          <button type="button" id="btn-yesterday" class="ghost">补记昨天</button>
+          <span id="hint" class="hint" role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>最近 7 天</h2>
+      <div id="chart" class="chart"></div>
+      <p id="chart-empty" class="empty">这 7 天还没有记录，图表画不出来。</p>
+    </section>
+
+    <section class="card">
+      <h2>历史记录 <span id="count" class="badge">0 条</span></h2>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="empty">还没有记录。填一条试试。</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>数据存在这台电脑，并同步到本机服务端</span>
+    <span>
+      <span id="sync-state" class="sync">正在连接服务端…</span>
+      <span id="storage-version" class="ver"></span>
+    </span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

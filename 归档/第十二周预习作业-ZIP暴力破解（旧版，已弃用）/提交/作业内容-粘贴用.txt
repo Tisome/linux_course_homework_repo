@@ -1,0 +1,6 @@
+【第十二周预习作业】叶丁再 / 20262809
+
+博客地址：https://blog.csdn.net/Tisoft/article/details/171500971
+代码仓库：https://github.com/Tisome/linux_course_homework_repo
+
+本次在蓝桥云课《Python 实现 ZIP 暴力破解》课程环境中完成：用 zipfile 的 extractall(pwd=...) 解加密样本；手写 decodeZip.py（argparse 的 -f/-w/-q）在 15 条字典上第 15 次命中 1314；扩到 1 万候选的 4 位 PIN 样本，9914 次尝试耗时 0.992 秒（约 9994 次/秒）；用 strace -c 统计到 40237 次系统调用（lseek 占 93.9%），据此判断瓶颈在用户态重复解密而非内核；改进版 decode_fast.py 只做内存校验、命中后才落盘，耗时降至 0.630 秒（1.57 倍）。报告与全部截图见附件压缩包（含 md、pdf、图片、代码、本周 skill 与演进记录）。

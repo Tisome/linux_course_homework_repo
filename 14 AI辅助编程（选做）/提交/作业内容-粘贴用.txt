@@ -1,0 +1,23 @@
+作业内容（直接粘贴到作业内容框）
+
+姓名：叶丁再
+学号：20262809
+
+按教程《零基础 AI 编程实战课（OpenCode + DeepSeek 版）》做了一个真实项目：健康记录助手。
+教程的 12 次迭代里，我完成了 4 次可验收的迭代——1 记一笔、2 补记昨天 + Python 服务端与 SQLite 同步、4 最近 7 天图表（手写 SVG）、10 先写 11 条自动检查再改代码（含一次故意改坏、检查变红的反向验证）。
+
+工具说明：教程工作台是 OpenCode，这台机器没装它、也没有可用的 DeepSeek API key，所以工作台换成 DeepSeek Harness，模型同为 deepseek-flash；做法与教程一致（AI 读文件、写代码、跑命令、看结果）。报告第二、七节写清了差别与没做的部分，没有混淆。
+
+交付物（附件）：
+1. AI辅助编程-实验报告-叶丁再-20262809.pdf —— 报告，12 页，含 11 张过程与运行结果截图
+2. 图片\01～11.png —— 单独的 11 张截图（开发过程、服务端日志、页面运行结果、测试红/绿）
+3. 代码\health-log\ —— 完整可运行的项目（前端原生 JS、server.py + SQLite、tests\ 11 条 unittest、docs\ 迭代需求卡、AGENTS.md 项目规则、README.md）
+4. AI辅助编程-叶丁再-20262809.zip —— 以上全部打包
+
+复现方法（Windows）：
+  cd 代码\health-log
+  python server.py            # http://127.0.0.1:8123
+  run-tests.cmd              # 11 条检查全绿
+  python query_entries.py    # 看库里存了什么
+
+关键结论：AI 说"完成了"不等于产品可用。第一版点保存无反应（form.name 缺失导致 form.note 为 undefined），是"点一遍"和后来的 11 条检查把它揪出来的。

@@ -1,0 +1,25 @@
+第十二周预习作业 · 缓冲区溢出漏洞实验
+
+姓名：叶丁再　学号：20262809
+课程：《Linux内核原理与分析》（BESTI-CS-2026-2027-1-LKPA）
+提交日期：2026-12-03
+
+一、做了什么
+在蓝桥云课《缓冲区溢出漏洞实验》的远程 Ubuntu 上，从零复现了一次栈溢出提权：
+关 ASLR、把 /bin/sh 指向 zsh、编译带 setuid 的漏洞程序，反汇编量出 24 字节偏移，
+用 gdb 读栈地址，再在同一 shell 环境扫出可用返回地址 0xfffffd8c，
+最终拿到 euid=0(root) 并读出 /etc/shadow。
+
+二、关键数据
+- 缓冲区在 ebp-0x14，返回地址在 ebp+4，偏移 24 字节
+- gdb：&buffer = 0xfffffda4，$ebp = 0xfffffdb8
+- gdb 推算地址 0xfffffe08 → 段错误；实测命中地址 0xfffffd8c
+- 三组对照：ASLR=2 段错误；/bin/sh→bash 跳转成功但无 root；/bin/sh→zsh 拿到 root
+
+三、交付物（附件压缩包内）
+报告 md + pdf、10 张过程截图、代码（stack.c / exploit.c / scan2.sh / pwn.sh）、
+本次更新后的课程实验 skill 与演进记录。
+
+四、一句话结论
+一次尝试的成本由三道锁决定：ASLR 决定地址能不能猜中，NX 决定 shellcode 能不能执行，
+shell 的降权逻辑决定执行了能不能拿到权限；三者是独立的失败方式，报错现象各不相同。
